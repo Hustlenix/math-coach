@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0e121c">
+    <title>Math Coach | Class 10 Mathematics</title>
+    <script>
+      const savedTheme = localStorage.getItem("math-coach-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Math Coach home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Math Coach</span>
+        </a>
+        <div class="topbar-actions">
+          <div class="exam-tag"><span class="status-dot"></span> CLASS 10 · STANDARD 041</div>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+            <span id="theme-icon" aria-hidden="true">☼</span>
+            <span id="theme-label">Light theme</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar" aria-label="Lesson navigation">
+          <div class="sidebar-heading">
+            <p class="eyebrow">YOUR STUDY DESK</p>
+            <h1>Math study<br>workspace</h1>
+            <p class="muted">Readable explanations, worked examples, and practice.</p>
+          </div>
+          <button id="chat-nav" class="lesson-nav chat-nav" type="button" aria-current="page">
+            <span class="nav-number" aria-hidden="true">AI</span>
+            <span class="nav-copy">AI tutor<small>Local Copilot chat</small></span>
+          </button>
+          <nav id="lesson-list" class="lesson-list" aria-label="Choose a lesson"></nav>
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">✦</span>
+            <p><strong>Study move</strong><br>Try from memory first. Open a hint only when you need one.</p>
+          </div>
+        </aside>
+
+        <section id="chat-panel" class="chat-panel" aria-label="Personal Copilot math tutor">
+          <article class="chat-card">
+            <header class="chat-header">
+              <div>
+                <p class="lesson-kicker"><span></span>YOUR PERSONAL MATH TUTOR</p>
+                <h2>Ask Copilot</h2>
+                <p class="chat-subtitle">Step-by-step help for your Class 10 Standard 041 exam.</p>
+              </div>
+                <span class="connection-pill"><span class="status-dot"></span><span id="connection-label">Local Copilot CLI</span></span>
+            </header>
+              <div id="privacy-note" class="privacy-note">The page and bridge run on this computer. Prompts go to GitHub Copilot using your CLI sign-in, so this is not offline. This page does not save chat history.</div>
+              <div id="public-ai-notice" class="public-ai-notice" hidden>
+                <h3>AI chat runs with your local Copilot CLI</h3>
+                <p>GitHub Pages can show the lessons, but it cannot run the Copilot backend. To chat, run this project on your computer with the Copilot CLI installed and signed in.</p>
+              </div>
+            <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+              <article class="message assistant-message">
+                <span class="message-avatar" aria-hidden="true">C</span>
+                <div class="message-bubble">
+                  <p class="message-author">Copilot tutor</p>
+                  <div class="message-body">
+                      <p>Ask me about a Class 10 mathematics topic, send a problem, or ask for a quick quiz.</p>
+                      <p>I’ll work through it step by step and use readable symbols such as x², √3, and π.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <form id="chat-form" class="chat-compose">
+              <label class="sr-only" for="chat-input">Message your math tutor</label>
+              <textarea id="chat-input" name="message" rows="2" maxlength="4000" placeholder="Ask a math question or ask for a quiz…" required></textarea>
+              <div class="compose-footer">
+                <span>Enter to send · Shift + Enter for a new line</span>
+                <button id="send-button" class="primary-button" type="submit">Send</button>
+              </div>
+            </form>
+            <p id="chat-status" class="chat-status" role="status" aria-live="polite">Ready when you are.</p>
+          </article>
+        </section>
+
+        <section id="lesson-content" class="lesson-content" aria-live="polite" hidden></section>
+
+        <aside class="coach-panel" aria-label="Study guide">
+          <div class="score-card">
+            <p class="eyebrow">COURSE</p>
+            <div class="score"><strong>041</strong><span>Standard</span></div>
+            <p class="score-caption">Build understanding with clear steps and practice.</p>
+          </div>
+
+          <div class="focus-card">
+            <p class="eyebrow">STUDY TOOLKIT</p>
+            <ul>
+              <li><span>Worked examples</span><strong>01</strong></li>
+              <li><span>Readable equations</span><strong>02</strong></li>
+              <li><span>Hints + solutions</span><strong>03</strong></li>
+              <li><span>Practice checks</span><strong>04</strong></li>
+            </ul>
+          </div>
+
+          <div class="check-card">
+            <p class="eyebrow">FINAL ANSWER CHECK</p>
+            <p>Did I answer every part, do the operation asked, and include units?</p>
+          </div>
+        </aside>
+      </main>
+      <footer>Open study materials · Local Copilot chat requires your own CLI sign-in</footer>
+    </div>
+  </body>
+</html>
